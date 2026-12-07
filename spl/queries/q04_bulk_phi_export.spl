@@ -1,0 +1,6 @@
+# Q04 — Bulk PHI export: single export of 50+ records
+# Expected on incident_scenario: Kofi Kim 87 records; Marcus Mensah 120 records
+index=health_sec sourcetype=health:ehr action=export
+| where records_count >= 50
+| table _time, user_name, role, records_count, ip_address
+| sort -records_count

@@ -1,0 +1,3 @@
+# Q12 — Daily access trend by action (timechart for dashboard)
+index=health_sec sourcetype=health:ehr
+| timechart span=1d count by action

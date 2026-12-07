@@ -1,0 +1,5 @@
+# Q10 — Failed-login burst: 5+ failures for one user in 10 minutes
+index=health_sec sourcetype=health:auth action=login_failed result=failure
+| bin _time span=10m
+| stats count AS failures by user_name, _time
+| where failures >= 5

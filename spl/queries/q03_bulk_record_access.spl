@@ -1,0 +1,6 @@
+# Q03 — Bulk record access: >10 distinct patients by one user in 60 minutes
+index=health_sec sourcetype=health:ehr action IN (view, modify) patient_mrn=*
+| bin _time span=60m
+| stats dc(patient_mrn) AS distinct_patients by user_name, _time
+| where distinct_patients > 10
+| sort -distinct_patients

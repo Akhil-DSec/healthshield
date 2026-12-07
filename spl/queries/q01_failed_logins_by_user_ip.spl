@@ -1,0 +1,5 @@
+# Q01 — Failed logins by user and IP (last 24h)
+# Expected on incident_scenario: 6 failures for David Diaz from 203.0.113.77
+index=health_sec sourcetype=health:auth action=login_failed result=failure
+| stats count AS failures by user_name, ip_address
+| sort -failures

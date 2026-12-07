@@ -1,0 +1,4 @@
+# Q07 — Privileged account activity (admin exports and after-hours admin actions)
+index=health_sec sourcetype=health:ehr role=it_admin
+| stats count AS events, sum(records_count) AS records_exported by user_name, action
+| sort -records_exported

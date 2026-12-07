@@ -1,0 +1,4 @@
+# Q09 — Exports by department and user
+index=health_sec sourcetype=health:ehr action=export
+| stats sum(records_count) AS total_records, count AS exports by department, user_name
+| sort -total_records

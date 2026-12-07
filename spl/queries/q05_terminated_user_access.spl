@@ -1,0 +1,7 @@
+# Q05 — Access by terminated employees (join against a terminated-users lookup)
+# The lookup `terminated_users.csv` must be created first (user_id, status).
+# Expected on incident_scenario: Mike Ross, 2 successful events.
+index=health_sec sourcetype=health:ehr result=success
+| lookup terminated_users.csv user_id OUTPUT status
+| where status="terminated"
+| table _time, user_name, action, patient_mrn, ip_address

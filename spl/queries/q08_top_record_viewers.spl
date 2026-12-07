@@ -1,0 +1,5 @@
+# Q08 — Top record viewers (last 7 days)
+index=health_sec sourcetype=health:ehr action=view
+| stats count AS views, dc(patient_mrn) AS distinct_patients by user_name, department
+| sort -views
+| head 10

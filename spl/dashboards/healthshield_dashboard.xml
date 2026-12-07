@@ -1,0 +1,41 @@
+<!-- HealthShield dashboard (Simple XML) — NOT tested: no Splunk installed here -->
+<dashboard>
+  <label>HealthShield — Healthcare Security</label>
+  <description>Synthetic EHR access monitoring. Index: health_sec.</description>
+  <row>
+    <panel><title>Alerts by rule (24h)</title>
+      <chart><search><query>index=health_sec sourcetype=health:incident | stats count by rule_name</query>
+      <earliest>-24h@h</earliest><latest>now</latest></search>
+      <option name="charting.chart">column</option></chart></panel>
+    <panel><title>Failed logins by user</title>
+      <chart><search><query>index=health_sec sourcetype=health:auth action=login_failed | stats count by user_name</query>
+      <earliest>-24h@h</earliest><latest>now</latest></search>
+      <option name="charting.chart">bar</option></chart></panel>
+    <panel><title>Out-of-unit access</title>
+      <single><search><query>index=health_sec sourcetype=health:ehr action IN (view, modify) | where department != patient_department | stats count</query>
+      <earliest>-24h@h</earliest><latest>now</latest></search></single></panel>
+  </row>
+  <row>
+    <panel><title>Bulk exports (50+ records)</title>
+      <table><search><query>index=health_sec sourcetype=health:ehr action=export | where records_count &gt;= 50 | table _time, user_name, records_count, ip_address</query>
+      <earliest>-7d@d</earliest><latest>now</latest></search></table></panel>
+    <panel><title>Daily access trend</title>
+      <chart><search><query>index=health_sec sourcetype=health:ehr | timechart span=1d count by action</query>
+      <earliest>-7d@d</earliest><latest>now</latest></search>
+      <option name="charting.chart">line</option></chart></panel>
+    <panel><title>Top record viewers</title>
+      <table><search><query>index=health_sec sourcetype=health:ehr action=view | stats count AS views, dc(patient_mrn) AS patients by user_name | sort -views | head 10</query>
+      <earliest>-7d@d</earliest><latest>now</latest></search></table></panel>
+  </row>
+  <row>
+    <panel><title>After-hours access</title>
+      <table><search><query>index=health_sec sourcetype=health:ehr action IN (view, modify, export) | eval hour=strftime(_time, "%H") | where hour &gt;= 22 OR hour &lt; 5 | stats count by user_name</query>
+      <earliest>-7d@d</earliest><latest>now</latest></search></table></panel>
+    <panel><title>Privileged account activity</title>
+      <table><search><query>index=health_sec sourcetype=health:ehr role=it_admin | stats count AS events, sum(records_count) AS records by user_name, action</query>
+      <earliest>-7d@d</earliest><latest>now</latest></search></table></panel>
+    <panel><title>Access by IP</title>
+      <table><search><query>index=health_sec sourcetype=health:ehr | stats count AS events by ip_address | sort -events | head 10</query>
+      <earliest>-7d@d</earliest><latest>now</latest></search></table></panel>
+  </row>
+</dashboard>

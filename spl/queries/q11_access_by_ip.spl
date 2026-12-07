@@ -1,0 +1,5 @@
+# Q11 — EHR access by source IP (spot unusual/external IPs)
+index=health_sec sourcetype=health:ehr
+| stats count AS events, dc(user_name) AS users by ip_address
+| sort -events
+| head 20

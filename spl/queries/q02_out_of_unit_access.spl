@@ -1,0 +1,6 @@
+# Q02 — Out-of-unit record access (clinical staff viewing another unit's patients)
+# Expected on incident_scenario: 14 events, Carla Chen, Cardiology -> Oncology
+index=health_sec sourcetype=health:ehr action IN (view, modify)
+| where department != patient_department AND role IN ("physician", "nurse", "pharmacist")
+| stats count AS views, values(patient_mrn) AS patients by user_name, department, patient_department
+| sort -views

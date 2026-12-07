@@ -1,0 +1,6 @@
+# Q06 — After-hours EHR access (22:00-05:00) by staff not on call
+index=health_sec sourcetype=health:ehr action IN (view, modify, export, admin_action)
+| eval hour=strftime(_time, "%H")
+| where hour >= 22 OR hour < 5
+| stats count AS events by user_name, role
+| sort -events
