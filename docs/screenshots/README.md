@@ -6,11 +6,7 @@
 - `hipaa-controls-by-status.png` — HIPAA controls by status
   (18 Implemented, 11 Partial, 1 Not Implemented)
 
-## Dashboard screenshot — TODO (user's PC)
-No genuine Streamlit dashboard screenshot exists: this VM is headless.
-To add one:
-1. On your PC: `streamlit run app.py`
-2. Open each page (Dashboard, Alerts, HIPAA Controls, Splunk) and take
-   screenshots.
-3. Save them here as `dashboard.png`, `alerts.png`, `hipaa-controls.png`
-   with a note of the date.
+## Dashboard screenshots — real (captured 2026-12-07)
+- `dashboard.png` — live Streamlit dashboard, captured from the running
+  app with headless Chromium.
+- `hipaa-controls.png` — live HIPAA Controls page from the running app.

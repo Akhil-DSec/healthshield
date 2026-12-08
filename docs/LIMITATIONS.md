@@ -19,8 +19,5 @@
   does not persist; durable case management uses the CLI/SQLite workflow.
 - **Breach assessment is a workflow aid only.** It does not decide
   whether a breach occurred — that is the Privacy Officer / counsel's job.
-- **No genuine dashboard screenshot.** The headless VM cannot render one;
-  the user must run the app locally and screenshot it (see
-  `docs/screenshots/README.md` — to be added by the user on their PC).
 - **Single-node SQLite.** No multi-user concurrency, no audit log of who
   changed what in the app itself.

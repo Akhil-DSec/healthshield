@@ -27,7 +27,8 @@ HealthShield was built by Akhil-Bade as a portfolio project in December 2026.
 ## What I did NOT do
 - No real patient data, no real incidents, no real Splunk run.
 - No claim of HIPAA compliance or certification.
-- No dashboard screenshot (headless VM) — to be taken on my own machine.
+- Dashboard screenshots in `docs/screenshots/` are real captures from
+  the live Streamlit app (2026-12-07).
 
 ## How to verify my work
 1. `pip install -r requirements.txt`
