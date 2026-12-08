@@ -213,7 +213,8 @@ def test_splunk_send_event_noop_when_simulated():
 def test_cli_exit_codes():
     import subprocess
     root = Path(__file__).resolve().parent.parent
-    venv_py = root / ".venv" / "bin" / "python"
+    # Use the interpreter running pytest (works in a venv, in CI, anywhere).
+    venv_py = sys.executable
     r0 = subprocess.run([str(venv_py), "cli.py", "normal_week"],
                         cwd=root, capture_output=True, text=True)
     assert r0.returncode == 0
