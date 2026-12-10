@@ -1,6 +1,6 @@
 # Ownership
 
-HealthShield was built by Akhil Reddy Bade as a portfolio project in December 2026.
+HealthShield was built by Akhil Reddy as a portfolio project in December 2026.
 
 ## What I built
 - Synthetic EHR log generator (deterministic, seed 42): 25 users, 60

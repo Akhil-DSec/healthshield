@@ -155,4 +155,4 @@ tests/                  53 pytest tests
 
 ## Author
 
-Akhil Reddy Bade — see `docs/OWNERSHIP.md` for what was built, tested and verified. Contact: akhil.cyg@gmail.com.
+Akhil Reddy — see `docs/OWNERSHIP.md` for what was built, tested and verified. Contact: akhil.cyg@gmail.com.
